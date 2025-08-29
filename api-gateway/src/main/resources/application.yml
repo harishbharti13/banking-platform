@@ -1,0 +1,12 @@
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: jwt-authentication
+          uri: lb://jwt-authentication
+          predicates:
+              - Path=/auth/**
+        - id: account-service
+          uri: lb://account-service
+          predicates:
+            - Path=/account/**
